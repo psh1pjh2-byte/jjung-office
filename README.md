@@ -3,6 +3,8 @@
 AI 비서실처럼 쓰는 개인용 웹 오피스. 폰과 노트북 어디서나 같은 화면으로 열립니다.
 https://psh1pjh2-byte.github.io/jjung-office/
 
+현재 버전: **v2.1** (화면 푸터·설정창 제목에 표시 — 새로고침 후 이 값이 바뀌었는지로 캐시 반영을 확인)
+
 ## 무엇이 들어 있나
 
 | 탭 | 내용 |
@@ -21,8 +23,8 @@ https://psh1pjh2-byte.github.io/jjung-office/
 | 엔진 | 무료 여부 | 쓰는 모델(예) | 비고 |
 | --- | --- | --- | --- |
 | **Gemini** (Google) | 무료 등급 | Gemini 3.8 Flash · 3.6 Flash · 3.5 Flash-Lite · 4 Hydrogen | 기준 기본값은 3.8 Flash. 옛 모델(2.0 등)은 서비스 종료라 저장된 모델값만 자동 교체(키는 유지) |
-| **OpenRouter** | 무료 `:free` 모델 | Gemma 4 31B·26B, NVIDIA Nemotron 3 Ultra·3.5 Lightning·Super VL·Nano, ERNIE 5.5 Flash, Particle-1, Flint, LFM3 | 무료는 분당 20회·하루 50회(크레딧 $10 충전 시 하루 1,000회). `openrouter/free` 자동 선택도 지원 |
-| **Groq** | 무료 키 | Llama 3.3 70B·3.1 8B, GPT-OSS 120B·20B, Qwen3.8 27B | 응답이 빨라 릴레이 중간 단계에 적합 |
+| **OpenRouter** | 무료 `:free` 모델 | **ERNIE 5.5 Flash(기본값·추천)**, Flint, Gemma 4 31B·26B, NVIDIA Nemotron 3 Ultra·3.5 Lightning·Super VL·Nano, Particle-1, LFM3 | 무료는 분당 20회·하루 50회(크레딧 $10 충전 시 하루 1,000회). `openrouter/free` 자동 선택도 지원. 고른 모델이 429·없는 모델·빈 응답(추론 모델)이면 **다른 무료 모델로 자동 재시도**하고, 그래도 안 되면 다른 엔진으로 넘어가 카드에 `· 자동 대체`로 표시 |
+| **Groq** | 무료 키 | GPT-OSS 120B·20B, Qwen3.8 27B, Allam 2 7B, Llama 3.3 70B·3.1 8B | 응답이 빨라 릴레이 중간 단계에 적합. 계정에 없는 모델을 골라도 쓸 수 있는 모델로 자동 전환 |
 | **OpenAI** | 유료 | gpt-4o-mini 등 | 기존 지원 유지 |
 | **NVIDIA NIM** | — | (브라우저 직접 호출 불가) | 자기 사이트 오리진에만 CORS 허용 → GitHub Pages에서 fetch 불가. 같은 NVIDIA 모델을 OpenRouter 무료로 사용 |
 
