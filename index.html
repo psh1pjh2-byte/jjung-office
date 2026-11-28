@@ -1351,7 +1351,7 @@
       if(fr === "SAFETY" || fr === "PROHIBITED_CONTENT") throw new Error("이 주제는 안전 필터에 걸렸어요. 표현을 조금 바꿔 다시 시도해 주세요.");
       throw new Error("응답이 비어 있어요. 다시 시도해 주세요.");
     }
-    return txt;
+    return { text: txt, model: model };
   }
   // 저장된 Gemini 모델이 은퇴했으면 무료 등급 모델로 차례로 재시도한다.
   async function callGemini(m, system, user){
@@ -1368,8 +1368,13 @@
     throw last || new Error("Gemini 응답을 받지 못했어요.");
   }
 
-  // 한 엔진 안에서 모델을 차례로 바꿔 부른다. 404(없는 모델)·429(한도)·빈 응답(추론 모델)이면 다음 모델로 넘어간다.
-  function isEmptyReply(txt){ return !txt || !String(txt).trim(); }
+  // 모델을 바꾸면서 부를 때 쓰는 응답 정리. 도구 호출 흉내만 뱉는 경우는 빈 답으로 본다.
+  function cleanReply(s){
+    var t = (s == null) ? "" : String(s).trim();
+    if(!t) return "";
+    if(/^<[a-z0-9_:-]*tool_call/i.test(t) || /<\s*\/?\s*ernie:tool_call/i.test(t)) return "";
+    return t;
+  }
   async function callChat(m, url, system, user, extraHeaders, fallbackModels){
     var headers = Object.assign({ "Content-Type":"application/json", "Authorization":"Bearer " + m.key }, extraHeaders || {});
     var models = [m.model].concat(fallbackModels || []).filter(function(x, i, a){ return x && a.indexOf(x) === i; });
@@ -1388,8 +1393,8 @@
         continue;
       }
       var msg = (((j.choices || [])[0] || {}).message) || {};
-      var txt = (typeof msg.content === "string") ? msg.content.trim() : "";
-      if(txt) return txt;
+      var txt = (typeof msg.content === "string") ? cleanReply(msg.content) : "";
+      if(txt) return { text: txt, model: models[i] };
       // 추론 모델은 content가 비고 reasoning만 오는 경우가 있다 → 다음 모델로.
       if(msg.reasoning && String(msg.reasoning).trim()) lastReasoning = String(msg.reasoning).trim();
       lastErr = new Error("응답이 비어 있어요(" + models[i] + "). 다음 모델로 넘어갑니다.");
@@ -1439,8 +1444,9 @@
     var lastErr = null;
     for(var i = 0; i < chain.length; i++){
       try{
-        var txt = await callEngine(chain[i], system, user);
-        return { text:txt, pick:chain[i], switched: chain[i].engine !== chain[0].engine };
+        var r = await callEngine(chain[i], system, user);
+        var usedLabel = modelLabel(chain[i].engine, r.model);
+        return { text: r.text, model: r.model, pick: { engine: chain[i].engine, model: r.model, label: usedLabel, exact: chain[i].exact && r.model === chain[i].model }, switched: chain[i].engine !== chain[0].engine };
       }catch(err){
         lastErr = err;
         if(err && err.status === 401) throw err;
