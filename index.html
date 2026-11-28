@@ -464,6 +464,8 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   .foot{text-align:center;color:var(--ink3);font-size:11.5px;margin-top:24px;line-height:1.7}
+  .ver{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;background:#EFF1F6;color:#3A4358;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.3px;vertical-align:1px}
+  .ver.warn{background:#FFF4E0;color:#9A6106}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   @media(max-width:560px){
@@ -802,14 +804,14 @@
     </section>
   </main>
 
-  <p class="foot">쩡이 오피스 · JJung's Office<br>메모·설정은 이 브라우저에만 저장됩니다.</p>
+  <p class="foot">쩡이 오피스 · JJung's Office<span class="ver" data-ver></span><br>메모·설정은 이 브라우저에만 저장됩니다.</p>
 </div>
 
 <!-- ============ 설정 시트 ============ -->
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
   <div class="sheet">
     <div class="sheet-head">
-      <h3 id="setTitle">설정</h3>
+      <h3 id="setTitle">설정<span class="ver" data-ver></span></h3>
       <button class="close" id="btnCloseSettings" aria-label="설정 닫기">✕</button>
     </div>
     <p class="hint">사원마다 다른 AI 엔진을 붙일 수 있어요. 키는 이 기기의 localStorage에만 저장되고, 이 사이트 서버(없음)로는 가지 않습니다.</p>
@@ -843,7 +845,7 @@
           <label for="openrouterModel">모델</label>
           <select id="openrouterModel"></select>
           <input type="text" id="openrouterModelCustom" placeholder="모델 ID 직접 입력 (예: openrouter/free)" autocomplete="off" spellcheck="false" hidden>
-          <p class="help">실제 무료(:free) 모델만 담았어요 — Gemma 4, NVIDIA Nemotron, ERNIE 5.5, Particle, Flint, LFM3. 무료는 분당 20회·하루 50회까지(크레딧 $10 충전 시 하루 1,000회). <b>무료 모델은 제공사가 대화를 학습에 쓸 수 있으니 개인정보는 넣지 마세요.</b></p>
+          <p class="help">실제 무료(:free) 모델만 담았어요 — ERNIE 5.5, Flint, Gemma 4, NVIDIA Nemotron, Particle, LFM3. 기본값은 <b>ERNIE 5.5 Flash</b>이고, 고른 모델이 429·없는 모델·빈 응답이면 <b>다른 무료 모델로 자동 재시도</b>해요. 무료는 분당 20회·하루 50회까지(크레딧 $10 충전 시 하루 1,000회). <b>무료 모델은 제공사가 대화를 학습에 쓸 수 있으니 개인정보는 넣지 마세요.</b></p>
         </div>
       </div>
     </details>
@@ -860,7 +862,7 @@
           <label for="groqModel">모델</label>
           <select id="groqModel"></select>
           <input type="text" id="groqModelCustom" placeholder="모델 ID 직접 입력" autocomplete="off" spellcheck="false" hidden>
-          <p class="help">Llama 3.3 70B·3.1 8B, GPT-OSS 120B·20B, Qwen3.8 27B 모두 무료 등급에서 돌아요. 답이 빨라서 릴레이 중간 단계에 좋아요.</p>
+          <p class="help">GPT-OSS 120B·20B, Qwen3.8 27B, Allam 2 7B가 무료 등급에서 돌아요. 계정에 없는 모델(예: Llama)을 골라도 자동으로 쓸 수 있는 모델로 바꿔 부릅니다. 답이 빨라서 릴레이 중간 단계에 좋아요.</p>
         </div>
       </div>
     </details>
@@ -940,6 +942,8 @@
   }
 
   /* ---------------- settings & multi engine ---------------- */
+  var APP_VERSION = "v2.1";
+  var OR_FALLBACK = ["baidu/ernie-5.5-flash-preview:free", "recursive/flint-v1.0:free", "nvidia/nemotron-3.5-lightning:free", "openrouter/free"];
   var GEMINI_MODELS = [
     { id:"gemini-3.8-flash", label:"Gemini 3.8 Flash — 무료 등급 · 추천", short:"Gemini 3.8 Flash" },
     { id:"gemini-3.6-flash", label:"Gemini 3.6 Flash — 무료 등급", short:"Gemini 3.6 Flash" },
@@ -948,32 +952,34 @@
   ];
   var GEMINI_FALLBACK = GEMINI_MODELS.map(function(o){ return o.id; });
   var OR_FREE = [
-    { id:"google/gemma-4-31b-it:free", label:"Gemma 4 31B · Google (무료)", short:"Gemma 4 31B" },
+    { id:"baidu/ernie-5.5-flash-preview:free", label:"ERNIE 5.5 Flash Preview · Baidu (무료) · 추천", short:"ERNIE 5.5 Flash" },
+    { id:"recursive/flint-v1.0:free", label:"Flint · Recursive (무료)", short:"Flint" },
+    { id:"google/gemma-4-31b-it:free", label:"Gemma 4 31B · Google (무료 · 429 잦음)", short:"Gemma 4 31B" },
     { id:"google/gemma-4-26b-a4b-it:free", label:"Gemma 4 26B A4B · Google (무료)", short:"Gemma 4 26B" },
     { id:"nvidia/nemotron-3-ultra-550b-a55b:free", label:"Nemotron 3 Ultra 550B · NVIDIA (무료)", short:"Nemotron 3 Ultra" },
     { id:"nvidia/nemotron-3.5-lightning:free", label:"Nemotron 3.5 Lightning · NVIDIA (무료)", short:"Nemotron 3.5 Lightning" },
     { id:"nvidia/nemotron-3.5-super-vl:free", label:"Nemotron 3.5 Super VL · NVIDIA (무료)", short:"Nemotron 3.5 Super VL" },
     { id:"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", label:"Nemotron 3 Nano Omni · NVIDIA (무료)", short:"Nemotron 3 Nano" },
-    { id:"baidu/ernie-5.5-flash-preview:free", label:"ERNIE 5.5 Flash Preview · Baidu (무료)", short:"ERNIE 5.5 Flash" },
     { id:"particle-ai/particle-1:free", label:"Particle-1 · Particle AI (무료)", short:"Particle-1" },
-    { id:"recursive/flint-v1.0:free", label:"Flint · Recursive (무료)", short:"Flint" },
     { id:"liquid/lfm-3-1.7b:free", label:"LFM3 1.7B · Liquid AI (무료)", short:"LFM3" },
     { id:"openrouter/free", label:"자동 — 무료 모델 알아서 고르기", short:"자동 무료 모델" }
   ];
   var GROQ_MODELS = [
-    { id:"llama-3.3-70b-versatile", label:"Llama 3.3 70B — 추천", short:"Llama 3.3 70B" },
-    { id:"llama-3.1-8b-instant", label:"Llama 3.1 8B — 가장 빠름", short:"Llama 3.1 8B" },
-    { id:"openai/gpt-oss-120b", label:"GPT-OSS 120B", short:"GPT-OSS 120B" },
-    { id:"openai/gpt-oss-20b", label:"GPT-OSS 20B", short:"GPT-OSS 20B" },
-    { id:"qwen/qwen3.8-27b", label:"Qwen3.8 27B", short:"Qwen3.8 27B" }
+    { id:"openai/gpt-oss-120b", label:"GPT-OSS 120B — 추천", short:"GPT-OSS 120B" },
+    { id:"openai/gpt-oss-20b", label:"GPT-OSS 20B — 가장 빠름", short:"GPT-OSS 20B" },
+    { id:"qwen/qwen3.8-27b", label:"Qwen3.8 27B", short:"Qwen3.8 27B" },
+    { id:"allam-2-7b", label:"Allam 2 7B · SDAIA", short:"Allam 2 7B" },
+    { id:"llama-3.3-70b-versatile", label:"Llama 3.3 70B — 계정에 없으면 자동 건너뜀", short:"Llama 3.3 70B" },
+    { id:"llama-3.1-8b-instant", label:"Llama 3.1 8B — 계정에 없으면 자동 건너뜀", short:"Llama 3.1 8B" }
   ];
+  var GROQ_FALLBACK = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "allam-2-7b"];
 
   var DEFAULTS = {
     provider:"gemini",
     geminiKey:"", geminiModel:"gemini-3.8-flash",
     openaiKey:"", openaiModel:"gpt-4o-mini",
-    openrouterKey:"", openrouterModel:"google/gemma-4-31b-it:free",
-    groqKey:"", groqModel:"llama-3.3-70b-versatile"
+    openrouterKey:"", openrouterModel:"baidu/ernie-5.5-flash-preview:free",
+    groqKey:"", groqModel:"openai/gpt-oss-120b"
   };
   var settings = Object.assign({}, DEFAULTS, load(K.set, {}));
   var LEGACY_GEMINI = { "gemini-2.0-flash":1, "gemini-2.0-flash-lite":1, "gemini-1.5-flash":1, "gemini-1.5-pro":1 };
@@ -981,6 +987,12 @@
     var changed = false;
     if(!settings.geminiModel || LEGACY_GEMINI[settings.geminiModel]){
       settings.geminiModel = DEFAULTS.geminiModel; changed = true;
+    }
+    // v2.1 이전: 429가 잦던 Gemma·계정에 없는 Llama를 1회만 새 기본값으로 옮긴다(이후 사용자가 고른 값은 그대로 둔다).
+    if(!settings.v21){
+      if(!settings.openrouterModel || settings.openrouterModel === "google/gemma-4-31b-it:free") settings.openrouterModel = DEFAULTS.openrouterModel;
+      if(!settings.groqModel || settings.groqModel === "llama-3.3-70b-versatile" || settings.groqModel === "llama-3.1-8b-instant") settings.groqModel = DEFAULTS.groqModel;
+      settings.v21 = APP_VERSION; changed = true;
     }
     if(!settings.openrouterModel){ settings.openrouterModel = DEFAULTS.openrouterModel; changed = true; }
     if(!settings.groqModel){ settings.groqModel = DEFAULTS.groqModel; changed = true; }
@@ -1036,6 +1048,27 @@
   }
   function connectedEngines(){ return ENGINE_ORDER.filter(function(e){ return !!engineKey(e); }); }
   function hasAnyKey(){ return connectedEngines().length > 0; }
+
+  // 사원에게 배정된 엔진을 먼저, 그게 없거나 실패하면 연결된 다른 엔진을 차례로.
+  function pickChain(pref){
+    var chain = [], seen = {};
+    function add(p, exact){
+      if(!p || seen[p.engine]) return;
+      seen[p.engine] = 1;
+      chain.push({ engine:p.engine, key:p.key, model:p.model, label:p.label, exact: !!exact });
+    }
+    var first = (pref && pref !== "auto") ? enginePick(pref, true) : null;
+    if(first) add(first, true);
+    for(var i = 0; i < ENGINE_ORDER.length; i++) add(enginePick(ENGINE_ORDER[i], false), !first && chain.length === 0);
+    return chain;
+  }
+  function showEngBadge(node, eng, label, alt){
+    if(!node) return;
+    node.hidden = false;
+    node.className = "eng-badge" + (alt ? " alt" : "");
+    node.textContent = label + (alt ? " · 자동 대체" : "");
+    node.title = (ENGINE_NAMES[eng] || eng) + " · " + label + (alt ? " (배정 엔진이 안 되서 자동 대체)" : "");
+  }
 
   function refreshEngineStatus(){
     ["gemini","openrouter","groq","openai"].forEach(function(eng){
@@ -1281,8 +1314,18 @@
   }
 
   async function postJSON(url, headers, body){
-    var r = await fetch(url, { method:"POST", headers:headers, body:JSON.stringify(body) });
-    var raw = await r.text();
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 60000) : null;
+    var r, raw;
+    try{
+      r = await fetch(url, { method:"POST", headers:headers, body:JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+      raw = await r.text();
+    }catch(err){
+      if(timer) clearTimeout(timer);
+      if(err && err.name === "AbortError") throw new Error("응답이 60초 안에 오지 않았어요. 잠시 뒤 다시 시도해 주세요.");
+      throw new Error("연결에 실패했어요(네트워크·CORS). " + ((err && err.message) || ""));
+    }
+    if(timer) clearTimeout(timer);
     if(!r.ok){
       var e = new Error(apiErrorText(r.status, raw));
       e.status = r.status; e.raw = raw;
@@ -1324,31 +1367,40 @@
     throw last || new Error("Gemini 응답을 받지 못했어요.");
   }
 
-  async function callChat(m, url, system, user, extraHeaders, fallbackModel){
+  // 한 엔진 안에서 모델을 차례로 바꿔 부른다. 404(없는 모델)·429(한도)·빈 응답(추론 모델)이면 다음 모델로 넘어간다.
+  function isEmptyReply(txt){ return !txt || !String(txt).trim(); }
+  async function callChat(m, url, system, user, extraHeaders, fallbackModels){
     var headers = Object.assign({ "Content-Type":"application/json", "Authorization":"Bearer " + m.key }, extraHeaders || {});
-    function bodyWith(model){
-      return { model:model, temperature:0.85, messages:[{ role:"system", content:system }, { role:"user", content:user }] };
+    var models = [m.model].concat(fallbackModels || []).filter(function(x, i, a){ return x && a.indexOf(x) === i; });
+    var lastErr = null, lastReasoning = "";
+    for(var i = 0; i < models.length; i++){
+      var j;
+      try{
+        j = await postJSON(url, headers, { model:models[i], temperature:0.85, messages:[{ role:"system", content:system }, { role:"user", content:user }] });
+      }catch(err){
+        lastErr = err;
+        if(err && err.status === 401) throw err;
+        var retryModel = (err && err.status === 404) || (err && err.status === 429) || (err && err.status >= 500) || !(err && err.status);
+        if(!retryModel) throw err;
+        continue;
+      }
+      var msg = (((j.choices || [])[0] || {}).message) || {};
+      var txt = (typeof msg.content === "string") ? msg.content.trim() : "";
+      if(txt) return txt;
+      // 추론 모델은 content가 비고 reasoning만 오는 경우가 있다 → 다음 모델로.
+      if(msg.reasoning && String(msg.reasoning).trim()) lastReasoning = String(msg.reasoning).trim();
+      lastErr = new Error("응답이 비어 있어요(" + models[i] + "). 다음 모델로 넘어갑니다.");
     }
-    var j;
-    try{
-      j = await postJSON(url, headers, bodyWith(m.model));
-    }catch(err){
-      var retry = fallbackModel && ((err.status === 404) || /no endpoints|not a valid|model.*(not found|decommission|unavailable)/i.test(err.message || ""));
-      if(!retry) throw err;
-      j = await postJSON(url, headers, bodyWith(fallbackModel));
-    }
-    var txt = (((j.choices || [])[0] || {}).message || {}).content || "";
-    if(!txt.trim()) throw new Error("응답이 비어 있어요. 다시 시도해 주세요.");
-    return txt.trim();
+    throw lastErr || new Error("응답이 비어 있어요. 다시 시도해 주세요.");
   }
   function callOpenRouter(m, system, user){
     return callChat(m, "https://openrouter.ai/api/v1/chat/completions", system, user, {
       "HTTP-Referer": location.origin || "https://psh1pjh2-byte.github.io",
       "X-Title": "JJung Office"
-    }, "openrouter/free");
+    }, OR_FALLBACK);
   }
   function callGroq(m, system, user){
-    return callChat(m, "https://api.groq.com/openai/v1/chat/completions", system, user, null, "llama-3.1-8b-instant");
+    return callChat(m, "https://api.groq.com/openai/v1/chat/completions", system, user, null, GROQ_FALLBACK);
   }
   function callOpenAI(m, system, user){
     return callChat(m, "https://api.openai.com/v1/chat/completions", system, user, null, null);
@@ -1366,11 +1418,32 @@
   }
 
   function callAI(m, s, topic, prev, idx, total){
+    var p = relayPrompt(s, topic, prev, idx, total);
+    return callEngine(m, p.system, p.user);
+  }
+  function relayPrompt(s, topic, prev, idx, total){
     var system = s.prompt + "\n\n[이번 작업 정보] 너는 " + total + "단계 릴레이 중 " + (idx + 1) + "번째 사원 '" + s.name + "'이다. 담당: " + s.role +
-      ". 이번 답변은 " + m.label + " 엔진에서 나온다. 네 이름과 맡은 일에 맞게만 답한다.";
+      ". 네 이름과 맡은 일에 맞게만 답한다.";
     var user = "주제·지시문:\n" + topic + "\n\n[앞 사원이 넘긴 결과]\n" + (prev ? prev : "(없음 — 네가 첫 단계다. 리서치부터 시작해라.)") +
       "\n\n위 내용을 이어받아, 네 담당(" + s.role + ")만 수행하고 결과만 출력해라. 인사말·메타 설명은 쓰지 마라.";
-    return callEngine(m, system, user);
+    return { system:system, user:user };
+  }
+
+  // 배정 엔진이 429·모델 없음·빈 응답으로 실패하면 연결된 다른 엔진으로 자동 대체한다. 401(키 오류)만 멈춘다.
+  async function callEngineAdaptive(pref, system, user){
+    var chain = pickChain(pref);
+    if(!chain.length) return null;
+    var lastErr = null;
+    for(var i = 0; i < chain.length; i++){
+      try{
+        var txt = await callEngine(chain[i], system, user);
+        return { text:txt, pick:chain[i], switched: chain[i].engine !== chain[0].engine };
+      }catch(err){
+        lastErr = err;
+        if(err && err.status === 401) throw err;
+      }
+    }
+    throw lastErr || new Error("연결된 AI 엔진에서 응답을 받지 못했어요. 잠시 뒤 다시 시도해 주세요.");
   }
 
   /* ---------------- demo content ---------------- */
@@ -1574,19 +1647,18 @@
       var s = list[i], card = cards[i];
       var rm = resolveFor(s.engine || "auto");
       var badge = card.querySelector(".eng-badge");
-      if(rm){
-        badge.hidden = false;
-        badge.className = "eng-badge" + (rm.exact ? "" : " alt");
-        badge.textContent = rm.label + (rm.exact ? "" : " · 자동 대체");
-      }
+      if(rm) showEngBadge(badge, rm.engine, rm.label, !rm.exact);
       card.classList.add("run");
       card.querySelector(".stage-state .stxt").textContent = "작업 중…";
       card.scrollIntoView({behavior:"smooth", block:"nearest"});
       try{
         var txt;
         if(rm){
-          txt = await callAI(rm, s, topic, prev, i, list.length);
-          if(used.indexOf(rm.label) < 0) used.push(rm.label);
+          var pl = relayPrompt(s, topic, prev, i, list.length);
+          var res = await callEngineAdaptive(s.engine || "auto", pl.system, pl.user);
+          txt = res.text;
+          showEngBadge(badge, res.pick.engine, res.pick.label, res.switched || !res.pick.exact);
+          if(used.indexOf(res.pick.label) < 0) used.push(res.pick.label);
         }else{
           await sleep(650 + Math.random() * 350);
           txt = demoFor(s, topic, prev);
@@ -1753,18 +1825,26 @@
   }
 
   async function callDebate(m, s, topic, transcript, round){
+    var p = debatePrompt(s, topic, transcript, round);
+    return callEngine(m, p.system, p.user);
+  }
+  function debatePrompt(s, topic, transcript, round){
     var rule = round === 1
       ? "지금은 1바퀴다. 앞사람 발언 중 하나를 짧게 인용해 반응한 뒤, 네 직무 관점에서 주장 2개와 근거를 말해라. 아직 결론은 내리지 마라."
       : "지금은 2바퀴다. 1바퀴에서 나온 쟁점을 한 줄로 정리하고, 상대 주장에 반박하거나 양보해 합의점을 좁혀라. 새 주장은 하나까지만.";
-    var system = s.prompt + "\n\n[회의 규칙] 너는 팀 회의에 참석한 " + s.name + "(" + s.role + ")다. 이번 발언은 " + m.label + " 엔진에서 나온다. " + rule +
+    var system = s.prompt + "\n\n[회의 규칙] 너는 팀 회의에 참석한 " + s.name + "(" + s.role + ")다. " + rule +
       " 발언은 250~330자, 인사말·이름표·머리기호 없이 말하듯 쓴다. 상대를 깎아내리지 말고 근거로 말한다.";
     var user = "회의 주제:\n" + topic + "\n\n[지금까지 회의록]\n" + (transcript || "(없음 — 네가 첫 발언이다)") + "\n\n네 발언 차례다. 발언만 출력해라.";
-    return callEngine(m, system, user);
+    return { system:system, user:user };
   }
   async function callConclusion(m, topic, transcript){
-    var system = "너는 회의 진행자다. 아래 회의록을 읽고 결론만 정리한다. 형식: ■ 추천 방향(한 줄 + 이유 2개) / ■ 버린 대안과 이유 / ■ 바로 실행(누가·무엇을·언제 3개) / ■ 남은 쟁점·확인 필요. 회의록에 없는 내용은 만들지 않는다. 400~600자, 한국어. (" + m.label + " 엔진)";
+    var p = conclusionPrompt(topic, transcript);
+    return callEngine(m, p.system, p.user);
+  }
+  function conclusionPrompt(topic, transcript){
+    var system = "너는 회의 진행자다. 아래 회의록을 읽고 결론만 정리한다. 형식: ■ 추천 방향(한 줄 + 이유 2개) / ■ 버린 대안과 이유 / ■ 바로 실행(누가·무엇을·언제 3개) / ■ 남은 쟁점·확인 필요. 회의록에 없는 내용은 만들지 않는다. 400~600자, 한국어.";
     var user = "회의 주제:\n" + topic + "\n\n[회의록]\n" + transcript;
-    return callEngine(m, system, user);
+    return { system:system, user:user };
   }
   function buildDebatePrompt(topic, list, rounds){
     var out = ["[쩡이 오피스 · 직원 토론 회의]", "주제: " + topic, "바퀴: " + rounds, "", "[참석 사원과 직무]"];
@@ -1818,18 +1898,17 @@
         var card = speechCard(s, r);
         var rm = resolveFor(s.engine || "auto");
         var badge = card.querySelector(".eng-badge");
-        if(rm){
-          badge.hidden = false;
-          badge.className = "eng-badge" + (rm.exact ? "" : " alt");
-          badge.textContent = rm.label + (rm.exact ? "" : " · 자동 대체");
-        }
+        if(rm) showEngBadge(badge, rm.engine, rm.label, !rm.exact);
         out.appendChild(card);
         if(i === 0 && r === 1) card.scrollIntoView({behavior:"smooth", block:"nearest"});
         try{
           var txt;
           if(rm){
-            txt = await callDebate(rm, s, topic, transcript, r);
-            if(used.indexOf(rm.label) < 0) used.push(rm.label);
+            var pl = debatePrompt(s, topic, transcript, r);
+            var res = await callEngineAdaptive(s.engine || "auto", pl.system, pl.user);
+            txt = res.text;
+            showEngBadge(badge, res.pick.engine, res.pick.label, res.switched || !res.pick.exact);
+            if(used.indexOf(res.pick.label) < 0) used.push(res.pick.label);
           }
           else { await sleep(520 + Math.random() * 380); txt = demoDebate(s, topic, r); }
           card.classList.remove("run");
@@ -1854,12 +1933,16 @@
       var cc = conclusionCard();
       out.appendChild(cc);
       cc.scrollIntoView({behavior:"smooth", block:"nearest"});
-      var cm = resolveFor(((list[list.length - 1] || {}).engine) || "auto");
+      var cpref = ((list[list.length - 1] || {}).engine) || "auto";
+      var cm = resolveFor(cpref);
       try{
         var ct;
         if(cm){
-          ct = await callConclusion(cm, topic, transcript);
-          var cb = cc.querySelector(".eng-badge"); cb.hidden = false; cb.textContent = cm.label;
+          var cp = conclusionPrompt(topic, transcript);
+          var cres = await callEngineAdaptive(cpref, cp.system, cp.user);
+          ct = cres.text;
+          var cb = cc.querySelector(".eng-badge");
+          showEngBadge(cb, cres.pick.engine, cres.pick.label, cres.switched || !cres.pick.exact);
         }
         else { await sleep(620); ct = demoConclusion(topic); }
         cc.querySelector(".c-body").textContent = ct;
@@ -2176,6 +2259,7 @@
   });
 
   /* ---------------- init ---------------- */
+  $$("[data-ver]").forEach(function(n){ n.textContent = APP_VERSION; });
   renderStaff();
   renderTodos();
   renderMemos();
