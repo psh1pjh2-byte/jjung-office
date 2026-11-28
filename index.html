@@ -411,6 +411,49 @@
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--ink2);line-height:1.65;
   }
 
+  /* ---------- multi engine ---------- */
+  .acc{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px;overflow:hidden}
+  .acc>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:800}
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary::after{content:"⌄";margin-left:4px;color:var(--ink3);font-size:13px;font-weight:800}
+  .acc[open]>summary::after{content:"⌃"}
+  .acc>summary .acc-s{font-size:11.5px;font-weight:700;color:var(--ink3)}
+  .acc>summary .acc-st{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#F1EEE7;color:#8B9099;white-space:nowrap}
+  .acc>summary .acc-st.on{background:#EAF8EF;color:#17803D}
+  .acc>summary .acc-st.off{background:#FEF1F1;color:#A3262B}
+  .acc-body{padding:0 14px 14px;border-top:1px solid var(--line2)}
+  .acc-body .field:first-child{margin-top:13px}
+  .field select{
+    width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 34px 12px 13px;font-size:14px;background:#fff;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B9099' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+  }
+  .field select:focus{outline:none;border-color:#C9BEFF;box-shadow:0 0 0 3px rgba(109,92,231,.1)}
+  .field textarea{
+    width:100%;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;line-height:1.62;background:#FDFCFA;color:var(--ink);
+    min-height:92px;resize:vertical;
+  }
+  .field textarea:focus{outline:none;border-color:#C9BEFF;background:#fff;box-shadow:0 0 0 3px rgba(109,92,231,.1)}
+  .eng-chip{display:inline-flex;align-items:center;background:#F3F1FF;color:#5B49C9;border-radius:7px;padding:2px 7px;font-size:10.5px;font-weight:800;white-space:nowrap;line-height:1.5}
+  .eng-chip.na{background:#F4F1EA;color:#9A8F7C}
+  .eng-badge{background:#EFF1F6;color:#3A4358;border-radius:7px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap}
+  .eng-badge.alt{background:#FFF4E0;color:#9A6106}
+  .staff-more select{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 30px 9px 11px;font-size:13px;background:#fff;appearance:none;-webkit-appearance:none}
+  .staff-more .eng-now{font-size:11.5px;color:var(--ink3);margin:6px 0 11px 2px;line-height:1.5}
+  .ext-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .ext-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11.5px;color:var(--ink2);background:#FDFCFA}
+  .ext-item b{font-size:12px;color:var(--ink);flex:0 0 auto}
+  .ext-item span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ext-item .x{flex:0 0 auto;color:var(--ink3);font-weight:800;font-size:12px;padding:0 2px}
+  .ext-item .x:hover{color:var(--err)}
+  .speech.ext{border-color:#F3E0C4;background:#FFFDF8}
+  .speech.ext .av{background:linear-gradient(150deg,#F0A23C,#DE7C1F)}
+  .sp-tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .sp-top .extq{font-size:10.5px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:800}
+  .ext-grid{display:flex;gap:9px;flex-wrap:wrap}
+  .ext-grid>*{flex:1 1 180px;min-width:0}
+
   /* ---------- toast ---------- */
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:200;
@@ -439,6 +482,10 @@
     .work-card .row{flex-wrap:wrap}
     .row-act{width:100%}
     .row-act .btn{width:100%}
+    .acc>summary{font-size:12.8px;gap:6px}
+    .acc>summary .acc-s{display:none}
+    .eng-badge{font-size:10px;padding:2px 6px}
+    .stage-top .eng-badge{order:4}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -536,7 +583,7 @@
             <button class="mini" id="btnStaffAll">전원 ON</button>
           </div>
         </div>
-        <p class="hint">↑ ↓ 로 순서를 바꾸고, 체크로 참여를 정합니다. 연필 아이콘을 누르면 역할 문구를 직접 고칠 수 있어요.</p>
+        <p class="hint">↑ ↓ 로 순서를 바꾸고, 체크로 참여를 정합니다. 연필을 누르면 <b>AI 엔진</b>과 역할 문구를 바꿀 수 있어요. 엔진은 사원마다 다르게 줄 수 있고, 키가 없는 엔진은 연결된 다른 엔진이 대신 답합니다.</p>
         <ul class="staff" id="staffList"></ul>
       </div>
 
@@ -557,6 +604,36 @@
           <span class="hint">켜진 사원이 서로 받아치고, 마지막에 결론 카드가 나옵니다.</span>
         </div>
         <div class="notice" id="apiNotice"></div>
+      </div>
+
+      <div class="card" id="extCard">
+        <div class="sec-head"><h3>외부 AI 끼워넣기</h3><span class="tag">API 없이 · 복붙</span></div>
+        <p class="hint">챗GPT·하크·뮤즈·키링처럼 API가 없는 앱도 회의에 넣을 수 있어요. <b>① 질문 복사 → 그 앱에 붙여넣기 → ② 답을 복사 → ③ 아래에 붙여넣기.</b> 넣은 발언은 다음 사원이 이어받습니다.</p>
+        <div class="btnrow">
+          <button class="btn ghost" id="btnExtCopy">① 외부 AI용 질문 복사</button>
+        </div>
+        <div class="field">
+          <label for="extWho">누가 답했나요</label>
+          <select id="extWho">
+            <option>챗GPT</option>
+            <option>하크</option>
+            <option>뮤즈</option>
+            <option>키링</option>
+            <option>제미나이 앱</option>
+            <option>클로드</option>
+            <option>큐</option>
+            <option>부이</option>
+            <option>직접 입력</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="extText">③ 답변 붙여넣기</label>
+          <textarea id="extText" placeholder="위 AI가 준 답변을 그대로 붙여넣으세요." rows="4"></textarea>
+          <div class="btnrow" style="margin-top:9px">
+            <button class="btn primary" id="btnExtAdd">회의에 넣기</button>
+          </div>
+        </div>
+        <div class="ext-list" id="extList"></div>
       </div>
 
       <div class="relay" id="relayOut" aria-live="polite">
@@ -735,44 +812,90 @@
       <h3 id="setTitle">설정</h3>
       <button class="close" id="btnCloseSettings" aria-label="설정 닫기">✕</button>
     </div>
-    <p class="hint">회의실의 AI는 내 API 키로 이 브라우저에서 직접 호출해요. 키는 이 기기의 localStorage에만 저장되고, 서버로 보내지 않습니다.</p>
+    <p class="hint">사원마다 다른 AI 엔진을 붙일 수 있어요. 키는 이 기기의 localStorage에만 저장되고, 이 사이트 서버(없음)로는 가지 않습니다.</p>
 
-    <div class="field">
-      <label>AI 제공자</label>
-      <div class="seg" id="segProvider">
-        <button data-provider="gemini" aria-pressed="true">Gemini (무료)</button>
-        <button data-provider="openai" aria-pressed="false">OpenAI</button>
+    <details class="acc" open>
+      <summary><span>① Gemini</span><span class="acc-s">Google · 무료 등급</span><span class="acc-st" id="stGemini">키 없음</span></summary>
+      <div class="acc-body">
+        <div class="field">
+          <label for="geminiKey">Gemini API 키</label>
+          <input type="password" id="geminiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+          <p class="help">무료 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> → Create API key</p>
+        </div>
+        <div class="field">
+          <label for="geminiModel">모델</label>
+          <select id="geminiModel"></select>
+          <input type="text" id="geminiModelCustom" placeholder="모델 코드 직접 입력" autocomplete="off" spellcheck="false" hidden>
+          <p class="help">무료 등급으로 도는 모델만 담았어요. 예전 기본값(2.0 Flash 등)은 이미 서비스가 끝나서 저장된 모델값만 새 모델로 바꿔 둡니다. <b>키는 그대로 남습니다.</b></p>
+        </div>
       </div>
-      <p class="help">Gemini 무료 등급을 추천해요. 키가 없으면 데모 모드로 릴레이를 보여줍니다.</p>
-    </div>
+    </details>
 
-    <div class="field">
-      <label for="geminiKey">Gemini API 키</label>
-      <input type="password" id="geminiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
-      <p class="help">발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> → Create API key (무료)</p>
-    </div>
+    <details class="acc" open>
+      <summary><span>② OpenRouter</span><span class="acc-s">여러 회사 무료 모델</span><span class="acc-st" id="stOpenrouter">키 없음</span></summary>
+      <div class="acc-body">
+        <div class="field">
+          <label for="openrouterKey">OpenRouter API 키</label>
+          <input type="password" id="openrouterKey" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false">
+          <p class="help">무료 발급: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a> → Create Key (카드 없이 무료)</p>
+        </div>
+        <div class="field">
+          <label for="openrouterModel">모델</label>
+          <select id="openrouterModel"></select>
+          <input type="text" id="openrouterModelCustom" placeholder="모델 ID 직접 입력 (예: openrouter/free)" autocomplete="off" spellcheck="false" hidden>
+          <p class="help">실제 무료(:free) 모델만 담았어요 — Gemma 4, NVIDIA Nemotron, ERNIE 5.5, Particle, Flint, LFM3. 무료는 분당 20회·하루 50회까지(크레딧 $10 충전 시 하루 1,000회). <b>무료 모델은 제공사가 대화를 학습에 쓸 수 있으니 개인정보는 넣지 마세요.</b></p>
+        </div>
+      </div>
+    </details>
 
-    <div class="field">
-      <label for="geminiModel">Gemini 모델</label>
-      <input type="text" id="geminiModel" placeholder="gemini-2.0-flash" autocomplete="off" spellcheck="false">
-    </div>
+    <details class="acc" open>
+      <summary><span>③ Groq</span><span class="acc-s">초고속 무료 · Llama</span><span class="acc-st" id="stGroq">키 없음</span></summary>
+      <div class="acc-body">
+        <div class="field">
+          <label for="groqKey">Groq API 키</label>
+          <input type="password" id="groqKey" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+          <p class="help">무료 발급: <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> → Create API Key (카드 없이 무료)</p>
+        </div>
+        <div class="field">
+          <label for="groqModel">모델</label>
+          <select id="groqModel"></select>
+          <input type="text" id="groqModelCustom" placeholder="모델 ID 직접 입력" autocomplete="off" spellcheck="false" hidden>
+          <p class="help">Llama 3.3 70B·3.1 8B, GPT-OSS 120B·20B, Qwen3.8 27B 모두 무료 등급에서 돌아요. 답이 빨라서 릴레이 중간 단계에 좋아요.</p>
+        </div>
+      </div>
+    </details>
 
-    <div class="field">
-      <label for="openaiKey">OpenAI API 키</label>
-      <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
-      <p class="help">발급: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a> (유료 크레딧 필요)</p>
-    </div>
+    <details class="acc">
+      <summary><span>④ OpenAI</span><span class="acc-s">유료</span><span class="acc-st" id="stOpenai">키 없음</span></summary>
+      <div class="acc-body">
+        <div class="field">
+          <label for="openaiKey">OpenAI API 키</label>
+          <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+          <p class="help">발급: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a> (유료 크레딧 필요)</p>
+        </div>
+        <div class="field">
+          <label for="openaiModel">모델</label>
+          <input type="text" id="openaiModel" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </details>
 
-    <div class="field">
-      <label for="openaiModel">OpenAI 모델</label>
-      <input type="text" id="openaiModel" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
-    </div>
+    <details class="acc">
+      <summary><span>⑤ NVIDIA NIM</span><span class="acc-s">브라우저 직접 호출 차단</span><span class="acc-st off">사용 불가</span></summary>
+      <div class="acc-body">
+        <div class="privacy" style="margin-top:13px">
+          <b>실측(2026-11-28):</b> NVIDIA NIM은 자기 사이트(build.nvidia.com)에서 오는 요청만 허용해서, GitHub Pages 같은 정적 페이지에서는 브라우저로 직접 부를 수 없어요. 우리 주소로 보내면 CORS 허용 헤더가 오지 않습니다.<br>
+          그래서 여기엔 키 칸을 두지 않았어요. 대신 <b>같은 NVIDIA 모델이 OpenRouter 무료 목록에 있어요</b> — Nemotron 3.5 Lightning·Super VL·3 Ultra·3 Nano. ②에서 그 모델을 고르면 같은 모델이 사원으로 들어옵니다.
+        </div>
+      </div>
+    </details>
 
     <div class="field">
       <div class="privacy">
-        <b>키 보관 안내</b><br>
+        <b>키 보관 · 무료 모델 안내</b><br>
         · 키는 이 브라우저에만 남고 이 사이트 서버는 없습니다(정적 페이지).<br>
-        · 회의실에서 실행할 때만 Google/OpenAI로 바로 전송됩니다.<br>
+        · 회의실에서 실행할 때만 고른 엔진(Google / OpenRouter / Groq / OpenAI)으로 브라우저에서 바로 전송됩니다.<br>
+        · <b>무료 모델은 제공사가 대화 내용을 학습에 쓸 수 있어요.</b> 이름·연락처 같은 개인정보는 넣지 마세요.<br>
         · 공용 기기에서는 저장하지 말고, 다 쓰면 아래 <b>키 지우기</b>를 눌러 주세요.
       </div>
     </div>
@@ -816,28 +939,127 @@
     }catch(e){ return false; }
   }
 
-  /* ---------------- settings ---------------- */
-  var DEFAULTS = { provider:"gemini", geminiKey:"", geminiModel:"gemini-2.0-flash", openaiKey:"", openaiModel:"gpt-4o-mini" };
-  var settings = Object.assign({}, DEFAULTS, load(K.set, {}));
+  /* ---------------- settings & multi engine ---------------- */
+  var GEMINI_MODELS = [
+    { id:"gemini-3.8-flash", label:"Gemini 3.8 Flash — 무료 등급 · 추천", short:"Gemini 3.8 Flash" },
+    { id:"gemini-3.6-flash", label:"Gemini 3.6 Flash — 무료 등급", short:"Gemini 3.6 Flash" },
+    { id:"gemini-3.5-flash-lite", label:"Gemini 3.5 Flash-Lite — 무료 등급 · 가바움", short:"Gemini 3.5 Flash-Lite" },
+    { id:"gemini-4-hydrogen", label:"Gemini 4 Hydrogen — 무료 등급 · 최신", short:"Gemini 4 Hydrogen" }
+  ];
+  var GEMINI_FALLBACK = GEMINI_MODELS.map(function(o){ return o.id; });
+  var OR_FREE = [
+    { id:"google/gemma-4-31b-it:free", label:"Gemma 4 31B · Google (무료)", short:"Gemma 4 31B" },
+    { id:"google/gemma-4-26b-a4b-it:free", label:"Gemma 4 26B A4B · Google (무료)", short:"Gemma 4 26B" },
+    { id:"nvidia/nemotron-3-ultra-550b-a55b:free", label:"Nemotron 3 Ultra 550B · NVIDIA (무료)", short:"Nemotron 3 Ultra" },
+    { id:"nvidia/nemotron-3.5-lightning:free", label:"Nemotron 3.5 Lightning · NVIDIA (무료)", short:"Nemotron 3.5 Lightning" },
+    { id:"nvidia/nemotron-3.5-super-vl:free", label:"Nemotron 3.5 Super VL · NVIDIA (무료)", short:"Nemotron 3.5 Super VL" },
+    { id:"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", label:"Nemotron 3 Nano Omni · NVIDIA (무료)", short:"Nemotron 3 Nano" },
+    { id:"baidu/ernie-5.5-flash-preview:free", label:"ERNIE 5.5 Flash Preview · Baidu (무료)", short:"ERNIE 5.5 Flash" },
+    { id:"particle-ai/particle-1:free", label:"Particle-1 · Particle AI (무료)", short:"Particle-1" },
+    { id:"recursive/flint-v1.0:free", label:"Flint · Recursive (무료)", short:"Flint" },
+    { id:"liquid/lfm-3-1.7b:free", label:"LFM3 1.7B · Liquid AI (무료)", short:"LFM3" },
+    { id:"openrouter/free", label:"자동 — 무료 모델 알아서 고르기", short:"자동 무료 모델" }
+  ];
+  var GROQ_MODELS = [
+    { id:"llama-3.3-70b-versatile", label:"Llama 3.3 70B — 추천", short:"Llama 3.3 70B" },
+    { id:"llama-3.1-8b-instant", label:"Llama 3.1 8B — 가장 빠름", short:"Llama 3.1 8B" },
+    { id:"openai/gpt-oss-120b", label:"GPT-OSS 120B", short:"GPT-OSS 120B" },
+    { id:"openai/gpt-oss-20b", label:"GPT-OSS 20B", short:"GPT-OSS 20B" },
+    { id:"qwen/qwen3.8-27b", label:"Qwen3.8 27B", short:"Qwen3.8 27B" }
+  ];
 
-  function activeModel(){
-    if(settings.provider === "openai"){
-      return settings.openaiKey ? {provider:"openai", key:settings.openaiKey, model:settings.openaiModel || "gpt-4o-mini"} : null;
+  var DEFAULTS = {
+    provider:"gemini",
+    geminiKey:"", geminiModel:"gemini-3.8-flash",
+    openaiKey:"", openaiModel:"gpt-4o-mini",
+    openrouterKey:"", openrouterModel:"google/gemma-4-31b-it:free",
+    groqKey:"", groqModel:"llama-3.3-70b-versatile"
+  };
+  var settings = Object.assign({}, DEFAULTS, load(K.set, {}));
+  var LEGACY_GEMINI = { "gemini-2.0-flash":1, "gemini-2.0-flash-lite":1, "gemini-1.5-flash":1, "gemini-1.5-pro":1 };
+  (function migrateSettings(){
+    var changed = false;
+    if(!settings.geminiModel || LEGACY_GEMINI[settings.geminiModel]){
+      settings.geminiModel = DEFAULTS.geminiModel; changed = true;
     }
-    return settings.geminiKey ? {provider:"gemini", key:settings.geminiKey, model:settings.geminiModel || "gemini-2.0-flash"} : null;
+    if(!settings.openrouterModel){ settings.openrouterModel = DEFAULTS.openrouterModel; changed = true; }
+    if(!settings.groqModel){ settings.groqModel = DEFAULTS.groqModel; changed = true; }
+    if(changed) save(K.set, settings);
+  })();
+
+  var ENGINE_NAMES = { gemini:"Gemini", openrouter:"OpenRouter", groq:"Groq", openai:"OpenAI" };
+  var ENGINE_ORDER = ["gemini","openrouter","groq","openai"];
+
+  function engineKey(eng){
+    if(eng === "gemini") return settings.geminiKey || "";
+    if(eng === "openrouter") return settings.openrouterKey || "";
+    if(eng === "groq") return settings.groqKey || "";
+    if(eng === "openai") return settings.openaiKey || "";
+    return "";
+  }
+  function engineModelId(eng){
+    if(eng === "gemini") return settings.geminiModel || DEFAULTS.geminiModel;
+    if(eng === "openrouter") return settings.openrouterModel || DEFAULTS.openrouterModel;
+    if(eng === "groq") return settings.groqModel || DEFAULTS.groqModel;
+    if(eng === "openai") return settings.openaiModel || DEFAULTS.openaiModel;
+    return "";
+  }
+  function modelLabel(eng, id){
+    if(eng === "gemini"){
+      for(var i = 0; i < GEMINI_MODELS.length; i++) if(GEMINI_MODELS[i].id === id) return GEMINI_MODELS[i].short;
+      return "Gemini " + String(id).replace(/^gemini-/, "");
+    }
+    if(eng === "openai") return "OpenAI " + id;
+    var list = eng === "openrouter" ? OR_FREE : GROQ_MODELS;
+    for(var j = 0; j < list.length; j++) if(list[j].id === id) return list[j].short;
+    return id;
+  }
+  function enginePick(eng, exact){
+    var key = engineKey(eng);
+    if(!key) return null;
+    var id = engineModelId(eng);
+    return { engine:eng, key:key, model:id, label:modelLabel(eng, id), exact:exact !== false };
+  }
+  // 배정된 엔진 키가 없으면 연결된 다른 엔진으로 자동 대체한다.
+  function resolveFor(pref){
+    if(pref && pref !== "auto"){
+      var own = enginePick(pref, true);
+      if(own) return own;
+    }
+    for(var i = 0; i < ENGINE_ORDER.length; i++){
+      var e = ENGINE_ORDER[i];
+      if(e === pref) continue;
+      var alt = enginePick(e, false);
+      if(alt) return alt;
+    }
+    return null;
+  }
+  function connectedEngines(){ return ENGINE_ORDER.filter(function(e){ return !!engineKey(e); }); }
+  function hasAnyKey(){ return connectedEngines().length > 0; }
+
+  function refreshEngineStatus(){
+    ["gemini","openrouter","groq","openai"].forEach(function(eng){
+      var node = $("#st" + eng.charAt(0).toUpperCase() + eng.slice(1));
+      if(!node) return;
+      var ok = !!engineKey(eng);
+      node.className = "acc-st" + (ok ? " on" : "");
+      node.textContent = ok ? "연결됨" : "키 없음";
+    });
   }
   function refreshMode(){
-    var m = activeModel();
+    var list = connectedEngines();
     var chip = $("#modeChip"), txt = $("#modeTxt"), pill = $("#apiPill"), dot = $("#apiDot");
-    if(m){
-      chip.classList.add("live"); txt.textContent = (m.provider === "gemini" ? "GEMINI" : "OPENAI");
-      pill.textContent = "AI 연결됨 · " + (m.provider === "gemini" ? "Gemini" : "OpenAI");
+    if(list.length){
+      chip.classList.add("live");
+      txt.textContent = list.length > 1 ? "MULTI " + list.length : ENGINE_NAMES[list[0]].toUpperCase();
+      pill.textContent = "AI 연결됨 · " + list.map(function(e){ return ENGINE_NAMES[e]; }).join(" + ");
       dot.classList.remove("warn");
     }else{
       chip.classList.remove("live"); txt.textContent = "DEMO";
       pill.textContent = "AI 미연결 · DEMO";
       dot.classList.add("warn");
     }
+    refreshEngineStatus();
     renderNotice();
   }
 
@@ -914,13 +1136,13 @@
 
   /* ---------------- staff ---------------- */
   var DEFAULT_STAFF = [
-    { id:"research", name:"리서치", role:"조사·팩트 정리", on:true,
+    { id:"research", name:"리서치", role:"조사·팩트 정리", engine:"gemini", on:true,
       prompt:"너는 리서치 비서다. 주어진 주제에 대해 (1) 확인된 핵심 수치, (2) 독자가 실제로 궁금해할 질문 3개, (3) 경쟁 글이 이미 다루는 포인트와 비어 있는 포인트, (4) 추천 소제목 4개, (5) 추가로 확인해야 할 항목을 한국어로 구조화해 정리한다. 확인되지 않은 것은 사실처럼 쓰지 말고 '미확인'으로 표시한다. 추측과 사실을 섞지 않는다." },
-    { id:"plan", name:"기획", role:"구성·후킹", on:true,
+    { id:"plan", name:"기획", role:"구성·후킹", engine:"openrouter", on:true,
       prompt:"너는 기획 비서다. 앞 단계 리서치 노트를 받아 글의 뼈대를 잡는다. 제목 후보 3개, 첫 문장 후킹 2개, 소제목 4개와 각 단락에 넣을 핵심 포인트, 마무리 한 줄을 정한다. 실제 수치를 근거로 쓰고 과장·낚시성 표현은 쓰지 않는다. 독자가 바로 쓸 수 있는 판단 기준을 넣는다." },
-    { id:"muse", name:"뮤즈", role:"원고·대본 작성", on:true,
+    { id:"muse", name:"뮤즈", role:"원고·대본 작성", engine:"groq", on:true,
       prompt:"너는 작가 비서다. 앞 단계 구성안대로 AI 티 나지 않는 자연스러운 한국어 구어체 원고를 완성한다. 인사말 없이 상황이나 숫자로 바로 시작하고, 소제목 4개, 1200~1600자, 이모지와 과장은 최소한으로 쓴다. 숫자는 앞 단계에서 확인된 값만 쓰고, 형식은 '제목 → 본문 → 한 줄 요약'으로 한다. 번역체와 상투적인 마무리는 쓰지 않는다." },
-    { id:"review", name:"검수", role:"제목·AI티 제거", on:true,
+    { id:"review", name:"검수", role:"제목·AI티 제거", engine:"gemini", on:true,
       prompt:"너는 검수 비서다. 완성 원고를 읽고 (1) 제목 대안 3개, (2) AI 티 나는 문장·번역체·상투어 지적과 대체 문장, (3) 사실 확인이 필요한 숫자 목록, (4) 바로 발행 가능한 최종본 순으로 정리한다. 최종본은 원문 구조를 유지하되 문장만 자연스럽게 다듬고, 없는 사실을 새로 만들지 않는다." }
   ];
   var staff = load(K.staff, null);
@@ -928,28 +1150,59 @@
   // normalize
   staff.forEach(function(s){
     var d = DEFAULT_STAFF.filter(function(x){ return x.id === s.id; })[0];
-    if(d){ if(typeof s.prompt !== "string" || !s.prompt) s.prompt = d.prompt; if(!s.role) s.role = d.role; if(!s.name) s.name = d.name; }
+    if(d){ if(typeof s.prompt !== "string" || !s.prompt) s.prompt = d.prompt; if(!s.role) s.role = d.role; if(!s.name) s.name = d.name; if(!s.engine) s.engine = d.engine; }
+    if(!s.engine) s.engine = "auto";
     s.on = s.on !== false;
   });
   function saveStaff(){ save(K.staff, staff); }
+
+  function staffChip(s){
+    var eng = s.engine || "auto";
+    if(eng === "auto"){
+      var p = resolveFor("auto");
+      return p ? { text:"자동 · " + p.label, cls:"eng-chip" } : { text:"자동 · 키 없음", cls:"eng-chip na" };
+    }
+    if(engineKey(eng)) return { text:modelLabel(eng, engineModelId(eng)), cls:"eng-chip" };
+    return { text:ENGINE_NAMES[eng] + " 키 없음", cls:"eng-chip na" };
+  }
+  function engineNote(s){
+    var eng = s.engine || "auto";
+    if(eng === "auto"){
+      var a = resolveFor("auto");
+      return a ? "지금은 <b>" + esc(a.label) + "</b> 엔진으로 답해요." : "아직 연결된 키가 없어요. 설정에서 무료 키를 넣으면 답합니다.";
+    }
+    if(engineKey(eng)) return "지금은 <b>" + esc(modelLabel(eng, engineModelId(eng))) + "</b> 엔진으로 답해요.";
+    var p = resolveFor(eng);
+    return "<b>" + ENGINE_NAMES[eng] + "</b> 키가 없어서 " + (p ? "<b>" + esc(p.label) + "</b>(으)로 대신 답해요." : "데모로만 답해요.");
+  }
 
   function renderStaff(){
     var list = $("#staffList"); list.innerHTML = "";
     staff.forEach(function(s, i){
       var li = el("li", "staff-item" + (s.on ? "" : " off"));
       li.dataset.id = s.id;
+      var chip = staffChip(s);
       li.innerHTML =
         '<div class="staff-row">' +
           '<input type="checkbox" class="cb" ' + (s.on ? "checked" : "") + ' aria-label="' + esc(s.name) + ' 참여">' +
           '<span class="num">' + (i + 1) + '</span>' +
-          '<span class="grow"><span class="sname">' + esc(s.name) + '</span><span class="srole">' + esc(s.role) + '</span></span>' +
+          '<span class="grow"><span class="sname">' + esc(s.name) + '</span><span class="srole">' + esc(s.role) + '</span><span class="' + chip.cls + '">' + esc(chip.text) + '</span></span>' +
           '<span class="move">' +
             '<button class="up" aria-label="' + esc(s.name) + ' 위로"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
             '<button class="down" aria-label="' + esc(s.name) + ' 아래로"' + (i === staff.length - 1 ? " disabled" : "") + '>↓</button>' +
           '</span>' +
-          '<button class="edit" aria-label="' + esc(s.name) + ' 역할 문구 편집" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
+          '<button class="edit" aria-label="' + esc(s.name) + ' 엔진·역할 문구 편집" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
         '</div>' +
         '<div class="staff-more">' +
+          '<label>AI 엔진</label>' +
+          '<select class="eng-sel" aria-label="' + esc(s.name) + ' AI 엔진">' +
+            '<option value="auto"' + (s.engine === "auto" ? " selected" : "") + '>자동 (연결된 엔진 알아서)</option>' +
+            '<option value="gemini"' + (s.engine === "gemini" ? " selected" : "") + '>Gemini — Google</option>' +
+            '<option value="openrouter"' + (s.engine === "openrouter" ? " selected" : "") + '>OpenRouter — Gemma·Nemotron 등</option>' +
+            '<option value="groq"' + (s.engine === "groq" ? " selected" : "") + '>Groq — Llama·GPT-OSS</option>' +
+            '<option value="openai"' + (s.engine === "openai" ? " selected" : "") + '>OpenAI — 유료</option>' +
+          '</select>' +
+          '<p class="eng-now">' + engineNote(s) + '</p>' +
           '<label>역할 문구 (이 사원이 지킬 규칙)</label>' +
           '<textarea rows="4">' + esc(s.prompt) + '</textarea>' +
         '</div>';
@@ -969,6 +1222,14 @@
       });
       li.querySelector("textarea").addEventListener("input", function(e){
         s.prompt = e.target.value; saveStaff();
+      });
+      li.querySelector(".eng-sel").addEventListener("change", function(e){
+        s.engine = e.target.value; saveStaff();
+        var chipEl = li.querySelector(".eng-chip");
+        var next = staffChip(s);
+        chipEl.className = next.cls; chipEl.textContent = next.text;
+        li.querySelector(".eng-now").innerHTML = engineNote(s);
+        toast(s.name + " 사원 엔진 → " + (s.engine === "auto" ? "자동" : ENGINE_NAMES[s.engine]));
       });
       list.appendChild(li);
     });
@@ -1010,26 +1271,33 @@
   function apiErrorText(status, raw){
     var s = "";
     try{ var j = JSON.parse(raw); s = (j.error && (j.error.message || j.error.status)) || j.message || ""; }catch(e){ s = String(raw || "").slice(0, 200); }
-    if(status === 400 || status === 401 || status === 403) return "키가 맞지 않거나 권한이 없어요. 설정에서 API 키를 다시 확인해 주세요." + (s ? "\n(" + s + ")" : "");
-    if(status === 429) return "무료 한도를 잠깐 넘었어요. 1~2분 뒤 다시 시도하거나 내일 다시 쓰면 됩니다." + (s ? "\n(" + s + ")" : "");
-    if(status >= 500) return "제공자 서버가 잠깐 불안정해요. 조금 뒤 다시 시도해 주세요." + (s ? "\n(" + s + ")" : "");
-    return "요청이 실패했어요 (" + status + ")" + (s ? "\n(" + s + ")" : "");
+    var tail = s ? "\n(" + s + ")" : "";
+    if(status === 400 || status === 401 || status === 403) return "키가 맞지 않거나 이 모델을 쓸 권한이 없어요. 설정에서 키와 모델을 다시 확인해 주세요." + tail;
+    if(status === 402) return "이 엔진의 무료 한도나 크레딧이 모자라요. 사원의 엔진을 다른 것으로 바꾸면 계속 돌아갑니다." + tail;
+    if(status === 404) return "이 모델을 찾을 수 없어요(이미 은퇴한 모델일 수 있어요). 설정에서 모델을 바꿔 주세요." + tail;
+    if(status === 429) return "무료 한도를 잠깐 넘었어요. 1~2분 뒤 다시 시도하거나, 이 사원의 엔진을 다른 AI로 바꿔 보세요. (OpenRouter 무료 모델은 하루 50회)" + tail;
+    if(status >= 500) return "제공자 서버가 잠깐 불안정해요. 조금 뒤 다시 시도해 주세요." + tail;
+    return "요청이 실패했어요 (" + status + ")" + tail;
   }
 
-  async function callGemini(m, system, user){
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m.model) + ":generateContent?key=" + encodeURIComponent(m.key);
-    var r = await fetch(url, {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({
-        systemInstruction: { parts:[{ text: system }] },
-        contents: [{ role:"user", parts:[{ text: user }] }],
-        generationConfig: { temperature: 0.85, topP: 0.95, maxOutputTokens: 2600 }
-      })
-    });
+  async function postJSON(url, headers, body){
+    var r = await fetch(url, { method:"POST", headers:headers, body:JSON.stringify(body) });
     var raw = await r.text();
-    if(!r.ok) throw new Error(apiErrorText(r.status, raw));
-    var j; try{ j = JSON.parse(raw); }catch(e){ throw new Error("응답을 읽지 못했어요."); }
+    if(!r.ok){
+      var e = new Error(apiErrorText(r.status, raw));
+      e.status = r.status; e.raw = raw;
+      throw e;
+    }
+    try{ return JSON.parse(raw); }catch(err){ throw new Error("응답을 읽지 못했어요."); }
+  }
+
+  async function callGeminiOne(m, model, system, user){
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(m.key);
+    var j = await postJSON(url, { "Content-Type":"application/json" }, {
+      systemInstruction: { parts:[{ text: system }] },
+      contents: [{ role:"user", parts:[{ text: user }] }],
+      generationConfig: { temperature: 0.85, topP: 0.95, maxOutputTokens: 2600 }
+    });
     var cand = (j.candidates || [])[0];
     if(!cand){ throw new Error("응답이 비어 있어요. 모델 이름이나 키 상태를 확인해 주세요."); }
     var parts = (cand.content && cand.content.parts) || [];
@@ -1041,30 +1309,68 @@
     }
     return txt;
   }
+  // 저장된 Gemini 모델이 은퇴했으면 무료 등급 모델로 차례로 재시도한다.
+  async function callGemini(m, system, user){
+    var models = [m.model].concat(GEMINI_FALLBACK.filter(function(x){ return x !== m.model; }));
+    var last = null;
+    for(var i = 0; i < models.length; i++){
+      try{ return await callGeminiOne(m, models[i], system, user); }
+      catch(err){
+        last = err;
+        var retry = (err.status === 404) || /not found|not supported|no longer available|does not exist|is not available/i.test(err.message || "");
+        if(!retry) throw err;
+      }
+    }
+    throw last || new Error("Gemini 응답을 받지 못했어요.");
+  }
 
-  async function callOpenAI(m, system, user){
-    var r = await fetch("https://api.openai.com/v1/chat/completions", {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + m.key },
-      body: JSON.stringify({
-        model: m.model,
-        temperature: 0.85,
-        messages: [{ role:"system", content: system }, { role:"user", content: user }]
-      })
-    });
-    var raw = await r.text();
-    if(!r.ok) throw new Error(apiErrorText(r.status, raw));
-    var j; try{ j = JSON.parse(raw); }catch(e){ throw new Error("응답을 읽지 못했어요."); }
+  async function callChat(m, url, system, user, extraHeaders, fallbackModel){
+    var headers = Object.assign({ "Content-Type":"application/json", "Authorization":"Bearer " + m.key }, extraHeaders || {});
+    function bodyWith(model){
+      return { model:model, temperature:0.85, messages:[{ role:"system", content:system }, { role:"user", content:user }] };
+    }
+    var j;
+    try{
+      j = await postJSON(url, headers, bodyWith(m.model));
+    }catch(err){
+      var retry = fallbackModel && ((err.status === 404) || /no endpoints|not a valid|model.*(not found|decommission|unavailable)/i.test(err.message || ""));
+      if(!retry) throw err;
+      j = await postJSON(url, headers, bodyWith(fallbackModel));
+    }
     var txt = (((j.choices || [])[0] || {}).message || {}).content || "";
     if(!txt.trim()) throw new Error("응답이 비어 있어요. 다시 시도해 주세요.");
     return txt.trim();
   }
+  function callOpenRouter(m, system, user){
+    return callChat(m, "https://openrouter.ai/api/v1/chat/completions", system, user, {
+      "HTTP-Referer": location.origin || "https://psh1pjh2-byte.github.io",
+      "X-Title": "JJung Office"
+    }, "openrouter/free");
+  }
+  function callGroq(m, system, user){
+    return callChat(m, "https://api.groq.com/openai/v1/chat/completions", system, user, null, "llama-3.1-8b-instant");
+  }
+  function callOpenAI(m, system, user){
+    return callChat(m, "https://api.openai.com/v1/chat/completions", system, user, null, null);
+  }
+  function callEngine(m, system, user){
+    var p;
+    if(m.engine === "gemini") p = callGemini(m, system, user);
+    else if(m.engine === "openrouter") p = callOpenRouter(m, system, user);
+    else if(m.engine === "groq") p = callGroq(m, system, user);
+    else p = callOpenAI(m, system, user);
+    return p.catch(function(err){
+      if(err && err.message && err.message.indexOf("[") !== 0){ err.message = "[" + m.label + "] " + err.message; }
+      throw err;
+    });
+  }
 
   function callAI(m, s, topic, prev, idx, total){
-    var system = s.prompt + "\n\n[이번 작업 정보] 너는 " + total + "단계 릴레이 중 " + (idx + 1) + "번째 사원이다. 담당: " + s.role + ".";
+    var system = s.prompt + "\n\n[이번 작업 정보] 너는 " + total + "단계 릴레이 중 " + (idx + 1) + "번째 사원 '" + s.name + "'이다. 담당: " + s.role +
+      ". 이번 답변은 " + m.label + " 엔진에서 나온다. 네 이름과 맡은 일에 맞게만 답한다.";
     var user = "주제·지시문:\n" + topic + "\n\n[앞 사원이 넘긴 결과]\n" + (prev ? prev : "(없음 — 네가 첫 단계다. 리서치부터 시작해라.)") +
       "\n\n위 내용을 이어받아, 네 담당(" + s.role + ")만 수행하고 결과만 출력해라. 인사말·메타 설명은 쓰지 마라.";
-    return m.provider === "openai" ? callOpenAI(m, system, user) : callGemini(m, system, user);
+    return callEngine(m, system, user);
   }
 
   /* ---------------- demo content ---------------- */
@@ -1199,20 +1505,38 @@
     return out.join("\n");
   }
 
+  var lastContext = { speaker:"", text:"" };
+  var lastStaffId = "";
+  var extNotes = [];
+
+  function extContextText(){
+    if(!extNotes.length) return "";
+    return "[외부 AI가 회의에 넣은 발언]\n" + extNotes.map(function(n){ return "[" + n.who + "] " + n.text; }).join("\n\n");
+  }
+
   function stageCard(s, i){
     var card = el("div", "stage");
     card.innerHTML =
       '<div class="stage-top">' +
         '<span class="stage-num">' + (i + 1) + '</span>' +
         '<span class="stage-name">' + esc(s.name) + '</span>' +
+        '<span class="eng-badge" hidden></span>' +
         '<span class="stage-role">' + esc(s.role) + '</span>' +
         '<span class="stage-state"><span class="sp"></span><span class="stxt">대기</span></span>' +
       '</div>' +
       '<div class="stage-body"></div>' +
-      '<div class="stage-tools" hidden><button class="mini copy">결과 복사</button></div>';
+      '<div class="stage-tools" hidden><button class="mini copy">결과 복사</button><button class="mini extq">외부 AI용 질문 복사</button></div>';
     card.querySelector(".copy").addEventListener("click", async function(){
       var ok = await copyText(card.querySelector(".stage-body").innerText);
       toast(ok ? "결과를 복사했어요" : "복사가 막혔어요 — 길게 눌러 선택해 주세요");
+    });
+    card.querySelector(".extq").addEventListener("click", async function(){
+      var prev = card.previousElementSibling;
+      while(prev && !prev.classList.contains("stage")) prev = prev.previousElementSibling;
+      var ctx = prev ? prev.querySelector(".stage-body").innerText.trim() : "";
+      var ok = await copyText(buildExtPrompt(s, ctx));
+      if(ok){ toast("복사했어요 — 챗GPT 등에 붙여넣고, 답변을 '외부 AI 끼워넣기'에 붙여 주세요"); focusExt(); }
+      else toast("복사가 막혔어요 — 길게 눌러 선택해 주세요");
     });
     return card;
   }
@@ -1224,7 +1548,6 @@
     var list = staff.filter(function(s){ return s.on; });
     if(!list.length){ toast("참여 사원을 한 명 이상 켜 주세요"); return; }
 
-    var m = activeModel();
     var out = $("#relayOut");
     out.innerHTML = "";
     var cards = [];
@@ -1234,8 +1557,8 @@
       out.appendChild(c);
       cards.push(c);
     });
-    if(!m){
-      var note = el("div", "card", '<div style="display:flex;gap:8px;align-items:flex-start"><span class="badge-demo">DEMO</span><div style="font-size:13px;line-height:1.6;color:var(--ink2)">키가 없어서 <b>데모 릴레이</b>로 돌고 있어요. 흐름은 똑같고, 설정에서 Gemini 무료 키를 넣으면 같은 순서로 실제 원고가 나옵니다.</div></div>');
+    if(!hasAnyKey()){
+      var note = el("div", "card", '<div style="display:flex;gap:8px;align-items:flex-start"><span class="badge-demo">DEMO</span><div style="font-size:13px;line-height:1.6;color:var(--ink2)">아직 AI 키가 없어서 <b>데모 릴레이</b>로 돌고 있어요. 흐름은 똑같고, 설정에서 <b>Gemini·OpenRouter·Groq 무료 키</b> 중 하나만 넣으면 사원들이 자기 엔진으로 실제로 답합니다.</div></div>');
       note.style.margin = "0 0 -2px";
       out.insertBefore(note, out.firstChild);
     }
@@ -1245,17 +1568,25 @@
     var btnD = $("#btnDebate");
     btn.disabled = true; btnD.disabled = true;
     btn.textContent = "릴레이 실행 중…";
-    var prev = "", failed = false, startedAt = Date.now();
+    var prev = extContextText(), failed = false, startedAt = Date.now(), used = [];
 
     for(var i = 0; i < list.length; i++){
       var s = list[i], card = cards[i];
+      var rm = resolveFor(s.engine || "auto");
+      var badge = card.querySelector(".eng-badge");
+      if(rm){
+        badge.hidden = false;
+        badge.className = "eng-badge" + (rm.exact ? "" : " alt");
+        badge.textContent = rm.label + (rm.exact ? "" : " · 자동 대체");
+      }
       card.classList.add("run");
       card.querySelector(".stage-state .stxt").textContent = "작업 중…";
       card.scrollIntoView({behavior:"smooth", block:"nearest"});
       try{
         var txt;
-        if(m){
-          txt = await callAI(m, s, topic, prev, i, list.length);
+        if(rm){
+          txt = await callAI(rm, s, topic, prev, i, list.length);
+          if(used.indexOf(rm.label) < 0) used.push(rm.label);
         }else{
           await sleep(650 + Math.random() * 350);
           txt = demoFor(s, topic, prev);
@@ -1265,6 +1596,7 @@
         card.querySelector(".stage-body").textContent = txt;
         card.querySelector(".stage-tools").hidden = false;
         card.querySelector(".stage-state").innerHTML = '<span>완료' + (i < list.length - 1 ? " · 다음 사원에게 전달" : "") + '</span>';
+        lastStaffId = s.id; lastContext = { speaker:s.name, text:txt };
         prev = txt;
       }catch(err){
         card.classList.remove("run");
@@ -1272,7 +1604,7 @@
         card.querySelector(".stage-state").innerHTML = "<span>멈춤</span>";
         var body = card.querySelector(".stage-body");
         body.textContent = (err && err.message) ? err.message : "알 수 없는 오류로 멈췄어요.";
-        if(i > 0){ body.textContent += "\n\n앞 단계 결과는 위에 그대로 남아 있어요. 키·한도를 확인한 뒤 다시 실행하면 처음부터 다시 돕니다."; }
+        body.textContent += "\n\n앞 단계 결과는 위에 그대로 남아 있어요. 이 사원의 엔진을 바꿔 다시 실행하거나, '외부 AI용 질문 복사'로 다른 앱에서 받아 아래에 붙여넣어도 이어집니다.";
         failed = true;
         break;
       }
@@ -1284,7 +1616,8 @@
 
     if(!failed){
       var secs = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-      var sum = el("div", "card", '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">릴레이 완료</b><span class="hint">' + list.length + '단계 · ' + secs + '초 · ' + prev.replace(/\s/g, "").length.toLocaleString() + '자</span></div>');
+      var sum = el("div", "card", '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">릴레이 완료</b><span class="hint">' + list.length + '단계 · ' + secs + '초 · ' + prev.replace(/\s/g, "").length.toLocaleString() + '자</span>' +
+        (used.length ? '<span class="eng-badge">' + esc(used.join(" + ")) + '</span>' : '') + '</div>');
       sum.style.margin = "4px 0 0";
       out.appendChild(sum);
     }
@@ -1393,15 +1726,23 @@
       '<div class="av">' + esc(s.name.slice(0, 1)) + '</div>' +
       '<div class="sp-main">' +
         '<div class="sp-top"><b>' + esc(s.name) + '</b><span>' + esc(s.role) + '</span>' +
+        '<span class="eng-badge" hidden></span>' +
         '<span class="stt" style="margin-left:auto;font-size:11px;color:var(--ink3);font-weight:700">발언 중…</span></div>' +
         '<div class="sp-body"></div>' +
+        '<div class="sp-tools" hidden><button class="mini extq">외부 AI용 질문 복사</button></div>' +
       '</div>';
+    c.querySelector(".extq").addEventListener("click", async function(){
+      var ctx = c.querySelector(".sp-body").innerText.trim();
+      var ok = await copyText(buildExtPrompt(s, ctx));
+      if(ok){ toast("복사했어요 — 외부 AI 답변을 '외부 AI 끼워넣기'에 붙여 주세요"); focusExt(); }
+      else toast("복사가 막혔어요 — 길게 눌러 선택해 주세요");
+    });
     return c;
   }
   function conclusionCard(){
     var c = el("div", "conclusion");
     c.innerHTML =
-      '<div class="c-head"><span class="c-tag">회의 결론</span><b>추천 방향 · 실행 액션</b></div>' +
+      '<div class="c-head"><span class="c-tag">회의 결론</span><b>추천 방향 · 실행 액션</b><span class="eng-badge" style="margin-left:auto" hidden></span></div>' +
       '<div class="c-body"><span class="hint">정리하는 중…</span></div>' +
       '<div class="c-foot"><button class="mini copy" hidden>결론 복사</button></div>';
     c.querySelector(".copy").addEventListener("click", async function(){
@@ -1415,15 +1756,15 @@
     var rule = round === 1
       ? "지금은 1바퀴다. 앞사람 발언 중 하나를 짧게 인용해 반응한 뒤, 네 직무 관점에서 주장 2개와 근거를 말해라. 아직 결론은 내리지 마라."
       : "지금은 2바퀴다. 1바퀴에서 나온 쟁점을 한 줄로 정리하고, 상대 주장에 반박하거나 양보해 합의점을 좁혀라. 새 주장은 하나까지만.";
-    var system = s.prompt + "\n\n[회의 규칙] 너는 팀 회의에 참석한 " + s.name + "(" + s.role + ")다. " + rule +
+    var system = s.prompt + "\n\n[회의 규칙] 너는 팀 회의에 참석한 " + s.name + "(" + s.role + ")다. 이번 발언은 " + m.label + " 엔진에서 나온다. " + rule +
       " 발언은 250~330자, 인사말·이름표·머리기호 없이 말하듯 쓴다. 상대를 깎아내리지 말고 근거로 말한다.";
     var user = "회의 주제:\n" + topic + "\n\n[지금까지 회의록]\n" + (transcript || "(없음 — 네가 첫 발언이다)") + "\n\n네 발언 차례다. 발언만 출력해라.";
-    return m.provider === "openai" ? callOpenAI(m, system, user) : callGemini(m, system, user);
+    return callEngine(m, system, user);
   }
   async function callConclusion(m, topic, transcript){
-    var system = "너는 회의 진행자다. 아래 회의록을 읽고 결론만 정리한다. 형식: ■ 추천 방향(한 줄 + 이유 2개) / ■ 버린 대안과 이유 / ■ 바로 실행(누가·무엇을·언제 3개) / ■ 남은 쟁점·확인 필요. 회의록에 없는 내용은 만들지 않는다. 400~600자, 한국어.";
+    var system = "너는 회의 진행자다. 아래 회의록을 읽고 결론만 정리한다. 형식: ■ 추천 방향(한 줄 + 이유 2개) / ■ 버린 대안과 이유 / ■ 바로 실행(누가·무엇을·언제 3개) / ■ 남은 쟁점·확인 필요. 회의록에 없는 내용은 만들지 않는다. 400~600자, 한국어. (" + m.label + " 엔진)";
     var user = "회의 주제:\n" + topic + "\n\n[회의록]\n" + transcript;
-    return m.provider === "openai" ? callOpenAI(m, system, user) : callGemini(m, system, user);
+    return callEngine(m, system, user);
   }
   function buildDebatePrompt(topic, list, rounds){
     var out = ["[쩡이 오피스 · 직원 토론 회의]", "주제: " + topic, "바퀴: " + rounds, "", "[참석 사원과 직무]"];
@@ -1445,7 +1786,6 @@
     var list = staff.filter(function(s){ return s.on; });
     if(!list.length){ toast("참여 사원을 한 명 이상 켜 주세요"); return; }
 
-    var m = activeModel();
     var out = $("#relayOut");
     out.innerHTML = "";
 
@@ -1458,7 +1798,7 @@
         '<button class="mini" id="copyDebatePrompt" style="margin-left:auto">토론 프롬프트 복사</button>' +
       '</div>' +
       '<div class="hint" style="margin-top:7px">' + esc(topic.length > 80 ? topic.slice(0, 80) + "…" : topic) + '</div>' +
-      (m ? '' : '<div style="margin-top:10px"><span class="badge-demo">DEMO</span> <span class="hint">키가 없어 데모 토론으로 진행합니다. 설정에서 Gemini 무료 키를 넣으면 실제 토론이 돌아가요.</span></div>');
+      (hasAnyKey() ? '' : '<div style="margin-top:10px"><span class="badge-demo">DEMO</span> <span class="hint">키가 없어 데모 토론으로 진행합니다. 설정에서 Gemini·OpenRouter·Groq 무료 키 중 하나만 넣으면 실제 토론이 돌아가요.</span></div>');
     out.appendChild(head);
     head.querySelector("#copyDebatePrompt").addEventListener("click", async function(){
       var ok = await copyText(buildDebatePrompt(topic, list, debateRounds));
@@ -1469,28 +1809,42 @@
     running = true;
     btnD.disabled = true; btnR.disabled = true; btnD.textContent = "토론 진행 중…";
 
-    var transcript = "", failed = false;
+    var transcript = extContextText(), failed = false, used = [];
 
     for(var r = 1; r <= debateRounds && !failed; r++){
       out.appendChild(el("div", "round-head", r + "바퀴"));
       for(var i = 0; i < list.length && !failed; i++){
         var s = list[i];
         var card = speechCard(s, r);
+        var rm = resolveFor(s.engine || "auto");
+        var badge = card.querySelector(".eng-badge");
+        if(rm){
+          badge.hidden = false;
+          badge.className = "eng-badge" + (rm.exact ? "" : " alt");
+          badge.textContent = rm.label + (rm.exact ? "" : " · 자동 대체");
+        }
         out.appendChild(card);
         if(i === 0 && r === 1) card.scrollIntoView({behavior:"smooth", block:"nearest"});
         try{
           var txt;
-          if(m){ txt = await callDebate(m, s, topic, transcript, r); }
+          if(rm){
+            txt = await callDebate(rm, s, topic, transcript, r);
+            if(used.indexOf(rm.label) < 0) used.push(rm.label);
+          }
           else { await sleep(520 + Math.random() * 380); txt = demoDebate(s, topic, r); }
           card.classList.remove("run");
           card.querySelector(".sp-body").textContent = txt;
+          card.querySelector(".sp-tools").hidden = false;
           card.querySelector(".stt").textContent = "발언 완료";
           transcript += "\n[" + r + "바퀴 · " + s.name + "] " + txt;
+          lastStaffId = s.id; lastContext = { speaker:s.name, text:txt };
         }catch(err){
           card.classList.remove("run");
           card.classList.add("fail");
           card.querySelector(".stt").textContent = "중단";
-          card.querySelector(".sp-body").textContent = (err && err.message) ? err.message : "발언을 만들지 못했어요.";
+          var sb = card.querySelector(".sp-body");
+          sb.textContent = (err && err.message) ? err.message : "발언을 만들지 못했어요.";
+          sb.textContent += "\n\n이 사원의 엔진을 바꾸거나, '외부 AI용 질문 복사'로 다른 앱에서 받아 붙여넣어 이어갈 수 있어요.";
           failed = true;
         }
       }
@@ -1500,9 +1854,13 @@
       var cc = conclusionCard();
       out.appendChild(cc);
       cc.scrollIntoView({behavior:"smooth", block:"nearest"});
+      var cm = resolveFor(((list[list.length - 1] || {}).engine) || "auto");
       try{
         var ct;
-        if(m){ ct = await callConclusion(m, topic, transcript); }
+        if(cm){
+          ct = await callConclusion(cm, topic, transcript);
+          var cb = cc.querySelector(".eng-badge"); cb.hidden = false; cb.textContent = cm.label;
+        }
         else { await sleep(620); ct = demoConclusion(topic); }
         cc.querySelector(".c-body").textContent = ct;
         cc.querySelector(".copy").hidden = false;
@@ -1530,13 +1888,91 @@
 
   function renderNotice(){
     var box = $("#apiNotice");
-    var m = activeModel();
-    if(m){ box.classList.remove("show","err"); box.innerHTML = ""; return; }
+    if(hasAnyKey()){ box.classList.remove("show","err"); box.innerHTML = ""; return; }
     box.classList.add("show"); box.classList.remove("err");
     box.innerHTML = "<b>아직 AI 키가 없어요.</b> 지금은 <b>데모 릴레이</b>로 흐름만 보여드립니다. " +
-      "위 ⚙️ 설정에 <b>Gemini 무료 키</b>를 넣으면 같은 순서로 실제 조사·구성이 돌고 원고까지 나와요. " +
-      "키 없이 지금 바로 다른 AI에서 쓰려면 <b>프롬프트 1초 복사</b>를 누르면 됩니다.";
+      "위 ⚙️ 설정에서 <b>Gemini·OpenRouter·Groq 무료 키</b> 중 하나만 넣어도 사원들이 자기 엔진으로 실제로 답해요. " +
+      "키 없이 지금 바로 다른 AI에서 쓰려면 아래 <b>외부 AI 끼워넣기</b>나 <b>프롬프트 1초 복사</b>를 쓰면 됩니다.";
   }
+
+  /* ---------------- external AI (copy & paste) ---------------- */
+  function nextStaff(){
+    var list = staff.filter(function(s){ return s.on; });
+    if(!list.length) return null;
+    var idx = -1;
+    if(lastStaffId){ for(var i = 0; i < list.length; i++) if(list[i].id === lastStaffId) idx = i; }
+    return list[(idx + 1) % list.length];
+  }
+  function buildExtPrompt(s, ctxText){
+    var topic = ($("#topicInput").value || "").trim() || "(주제 미입력)";
+    var notes = extNotes.length ? "[외부 AI가 넣은 발언]\n" + extNotes.map(function(n){ return n.who + ": " + n.text; }).join("\n\n") + "\n\n" : "";
+    var ctx = (ctxText || "").trim();
+    return [
+      "[쩡이 오피스 · 회의실]",
+      "주제: " + topic,
+      "",
+      notes + (ctx ? "[앞 단계 결과]\n" + ctx : "(앞 단계 결과 없음 — 네가 첫 단계다)"),
+      "",
+      "너는 이 회의의 '" + s.name + "' 사원이다. 담당: " + s.role,
+      s.prompt,
+      "",
+      "위 내용을 이어받아 네 담당만 수행하고 결과만 출력해라. 인사말·메타 설명 없이 한국어로 300~500자."
+    ].join("\n");
+  }
+  function focusExt(){
+    var card = $("#extCard");
+    if(!card) return;
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(function(){ var t = $("#extText"); if(t) t.focus(); }, 220);
+  }
+  function extSpeechCard(who, text){
+    var c = el("div", "speech ext done");
+    c.innerHTML =
+      '<div class="av">' + esc(String(who).slice(0, 1)) + '</div>' +
+      '<div class="sp-main">' +
+        '<div class="sp-top"><b>' + esc(who) + '</b><span>외부 AI (복붙)</span>' +
+        '<span class="eng-badge alt" style="margin-left:auto">외부 AI</span></div>' +
+        '<div class="sp-body"></div>' +
+      '</div>';
+    c.querySelector(".sp-body").textContent = text;
+    return c;
+  }
+  function renderExtList(){
+    var box = $("#extList");
+    if(!box) return;
+    box.innerHTML = "";
+    extNotes.forEach(function(n, i){
+      var row = el("div", "ext-item");
+      var flat = n.text.replace(/\s+/g, " ");
+      row.innerHTML = '<b>' + esc(n.who) + '</b><span>' + esc(flat.slice(0, 44)) + (flat.length > 44 ? "…" : "") + '</span><button class="x" aria-label="이 발언 빼기">✕</button>';
+      row.querySelector(".x").addEventListener("click", function(){
+        extNotes.splice(i, 1); renderExtList(); toast("외부 발언을 뺐어요");
+      });
+      box.appendChild(row);
+    });
+  }
+
+  $("#btnExtCopy").addEventListener("click", async function(){
+    var s = nextStaff();
+    if(!s){ toast("참여 사원을 한 명 이상 켜 주세요"); return; }
+    var ok = await copyText(buildExtPrompt(s, (lastContext && lastContext.text) || ""));
+    if(ok){ toast("복사했어요 — '" + s.name + "' 차례 질문입니다. 챗GPT 등에 붙여넣고 답을 아래에 붙여 주세요"); focusExt(); }
+    else toast("복사가 막혔어요 — 길게 눌러 선택해 주세요");
+  });
+  $("#btnExtAdd").addEventListener("click", function(){
+    var who = $("#extWho").value || "외부 AI";
+    var text = $("#extText").value.trim();
+    if(!text){ toast("답변을 먼저 붙여넣어 주세요"); $("#extText").focus(); return; }
+    var out = $("#relayOut");
+    if(out.querySelector(".empty-relay")) out.innerHTML = "";
+    out.appendChild(extSpeechCard(who, text));
+    extNotes.push({ who:who, text:text });
+    lastContext = { speaker:who, text:text };
+    $("#extText").value = "";
+    renderExtList();
+    toast(who + " 발언을 회의에 넣었어요 — 다음 사원이 이어받습니다");
+  });
+
 
   /* ---------------- workroom -> meeting ---------------- */
   $$("[data-send]").forEach(function(b){
@@ -1641,14 +2077,56 @@
   });
 
   /* ---------------- settings sheet ---------------- */
+  function fillModelSelect(sel, list, current, customInput){
+    if(!sel) return;
+    sel.innerHTML = "";
+    var found = false;
+    list.forEach(function(o){
+      var op = document.createElement("option");
+      op.value = o.id; op.textContent = o.label;
+      if(o.id === current) found = true;
+      sel.appendChild(op);
+    });
+    var cu = document.createElement("option");
+    cu.value = "__custom"; cu.textContent = "직접 입력…";
+    sel.appendChild(cu);
+    if(!found && current){
+      var saved = document.createElement("option");
+      saved.value = current; saved.textContent = current + " (저장된 값)";
+      sel.insertBefore(saved, cu);
+      sel.value = current;
+      customInput.hidden = true;
+      customInput.value = current;
+    }else if(!found){
+      sel.value = list[0] ? list[0].id : "";
+      customInput.hidden = true;
+    }else{
+      sel.value = current;
+      customInput.hidden = true;
+      customInput.value = current;
+    }
+  }
+  function bindModelSelect(selId, inputId, current){
+    var sel = $("#" + selId), input = $("#" + inputId);
+    if(!sel || !input) return;
+    sel.addEventListener("change", function(){
+      var isCustom = sel.value === "__custom";
+      input.hidden = !isCustom;
+      if(isCustom){ input.value = ""; input.focus(); }
+      else input.value = sel.value;
+    });
+    input.addEventListener("input", function(){ input.hidden = input.value.trim() !== "" && sel.value !== "__custom"; });
+  }
   function openSettings(){
     $("#geminiKey").value = settings.geminiKey || "";
-    $("#geminiModel").value = settings.geminiModel || "gemini-2.0-flash";
+    $("#openrouterKey").value = settings.openrouterKey || "";
+    $("#groqKey").value = settings.groqKey || "";
     $("#openaiKey").value = settings.openaiKey || "";
+    fillModelSelect($("#geminiModel"), GEMINI_MODELS, settings.geminiModel, $("#geminiModelCustom"));
+    fillModelSelect($("#openrouterModel"), OR_FREE, settings.openrouterModel, $("#openrouterModelCustom"));
+    fillModelSelect($("#groqModel"), GROQ_MODELS, settings.groqModel, $("#groqModelCustom"));
     $("#openaiModel").value = settings.openaiModel || "gpt-4o-mini";
-    $$("#segProvider button").forEach(function(b){
-      b.setAttribute("aria-pressed", b.dataset.provider === (settings.provider || "gemini") ? "true" : "false");
-    });
+    refreshEngineStatus();
     $("#settings").classList.add("show");
     document.body.style.overflow = "hidden";
   }
@@ -1656,33 +2134,45 @@
     $("#settings").classList.remove("show");
     document.body.style.overflow = "";
   }
+  function readModel(selId, inputId){
+    var sel = $("#" + selId), input = $("#" + inputId);
+    if(!sel) return "";
+    if(sel.value === "__custom") return (input && input.value.trim()) || "";
+    return sel.value || "";
+  }
   $("#btnSettings").addEventListener("click", openSettings);
   $("#btnCloseSettings").addEventListener("click", closeSettings);
   $("#settings").addEventListener("click", function(e){ if(e.target === $("#settings")) closeSettings(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("#settings").classList.contains("show")) closeSettings(); });
+  bindModelSelect("geminiModel", "geminiModelCustom", settings.geminiModel);
+  bindModelSelect("openrouterModel", "openrouterModelCustom", settings.openrouterModel);
+  bindModelSelect("groqModel", "groqModelCustom", settings.groqModel);
 
-  $$("#segProvider button").forEach(function(b){
-    b.addEventListener("click", function(){
-      settings.provider = b.dataset.provider;
-      $$("#segProvider button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    });
-  });
   $("#btnSaveSettings").addEventListener("click", function(){
     settings.geminiKey = $("#geminiKey").value.trim();
-    settings.geminiModel = $("#geminiModel").value.trim() || "gemini-2.0-flash";
+    settings.geminiModel = readModel("geminiModel", "geminiModelCustom") || DEFAULTS.geminiModel;
+    settings.openrouterKey = $("#openrouterKey").value.trim();
+    settings.openrouterModel = readModel("openrouterModel", "openrouterModelCustom") || DEFAULTS.openrouterModel;
+    settings.groqKey = $("#groqKey").value.trim();
+    settings.groqModel = readModel("groqModel", "groqModelCustom") || DEFAULTS.groqModel;
     settings.openaiKey = $("#openaiKey").value.trim();
     settings.openaiModel = $("#openaiModel").value.trim() || "gpt-4o-mini";
     save(K.set, settings);
     closeSettings();
     refreshMode();
-    toast(activeModel() ? "저장했어요 — 이제 실제 AI로 돌아갑니다" : "저장했어요 — 키가 없어서 데모 모드로 동작합니다");
+    renderStaff();
+    var list = connectedEngines();
+    toast(list.length
+      ? "저장했어요 — " + list.map(function(e){ return ENGINE_NAMES[e]; }).join(" + ") + " " + list.length + "개 엔진으로 돌아갑니다"
+      : "저장했어요 — 키가 없어서 데모 모드로 동작합니다");
   });
   $("#btnClearKeys").addEventListener("click", function(){
-    settings.geminiKey = ""; settings.openaiKey = "";
+    settings.geminiKey = ""; settings.openrouterKey = ""; settings.groqKey = ""; settings.openaiKey = "";
     save(K.set, settings);
-    $("#geminiKey").value = ""; $("#openaiKey").value = "";
+    $("#geminiKey").value = ""; $("#openrouterKey").value = ""; $("#groqKey").value = ""; $("#openaiKey").value = "";
     refreshMode();
-    toast("키를 지웠어요");
+    renderStaff();
+    toast("키를 모두 지웠어요");
   });
 
   /* ---------------- init ---------------- */
